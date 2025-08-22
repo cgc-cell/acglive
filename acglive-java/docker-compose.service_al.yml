@@ -1,0 +1,28 @@
+version: '3'
+services:
+  acglive-resource:
+    container_name: acglive-resource
+    build:
+      context: ./acglive-resource
+      dockerfile: Dockerfile
+    ports:
+      - "8104:8104"
+    networks:
+      - mynetwork
+    volumes:
+      - ./data/acglive:/home/cgc/data/acglive/
+
+  acglive-admin:
+    container_name: acglive-admin
+    build:
+      context: ./acglive-admin
+      dockerfile: Dockerfile
+    ports:
+      - "8103:8103"
+    networks:
+      - mynetwork
+
+networks:
+  mynetwork:
+volumes:
+  ffmpeg-bin:

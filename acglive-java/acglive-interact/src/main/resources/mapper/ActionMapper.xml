@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.acglive.mapper.ActionMapper">
+
+    <resultMap id="BaseResultMap" type="com.acglive.model.entity.Action">
+        <id property="id" column="id" jdbcType="INTEGER"/>
+        <result property="videoId" column="videoId" jdbcType="VARCHAR"/>
+        <result property="videoUserId" column="videoUserId" jdbcType="VARCHAR"/>
+        <result property="commentId" column="commentId" jdbcType="INTEGER"/>
+        <result property="actionType" column="actionType" jdbcType="TINYINT"/>
+        <result property="count" column="count" jdbcType="INTEGER"/>
+        <result property="userId" column="userId" jdbcType="VARCHAR"/>
+        <result property="actionTime" column="actionTime" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id
+        ,videoId,videoUserId,
+        commentId,actionType,count,
+        userId,actionTime
+    </sql>
+
+    <sql id="queryCondition">
+        1=1
+        <if test="query.userId != null and query.userId != ''">
+            and u.userId = #{query.userId}
+        </if>
+        <if test="query.actionType != null">
+            and u.actionType = #{query.actionType}
+        </if>
+    </sql>
+
+    <select id="findList" resultType="com.acglive.model.entity.Action">
+        select
+        u.*
+        <if test="query.queryVideo">
+            , v.cover videoCover, v.name videoName
+        </if>
+        from action u
+        <if test="query.queryVideo">
+            left join video v on v.id = u.videoId
+        </if>
+        where
+        <include refid="queryCondition"/>
+        <if test="query.sortField != null">
+            order by ${query.sortField} ${query.sortOrder}
+        </if>
+        <if test="query.pageSize != null">
+            LIMIT #{query.pageSize} OFFSET ${(query.current - 1) * query.pageSize}
+        </if>
+    </select>
+
+    <select id="findListByParam" resultType="com.acglive.model.entity.Action">
+        select u.*, v.cover videoCover, v.name videoName
+        from action u left join video v on v.id = u.videoId
+        WHERE u.videoId = #{videoId}
+        AND u.userId = #{userId}
+        <if test="types != null and types.size() > 0">
+            AND u.actionType IN
+            <foreach collection="types" item="type" open="(" separator="," close=")">
+                #{type}
+            </foreach>
+        </if>
+    </select>
+</mapper>

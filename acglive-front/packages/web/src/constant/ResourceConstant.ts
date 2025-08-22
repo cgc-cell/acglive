@@ -1,0 +1,1 @@
+export const imageThumbnailSuffix = "_thumbnail.jpg";

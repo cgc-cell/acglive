@@ -1,0 +1,21 @@
+package com.acglive.service;
+
+import com.baomidou.mybatisplus.extension.service.IService;
+import com.acglive.model.entity.Danmu;
+import com.acglive.model.query.DanmuQuery;
+
+import java.util.List;
+
+/**
+ * @author fangyuan
+ * @description 针对表【danmu(弹幕表)】的数据库操作Service
+ * @createDate 2024-12-07 12:13:14
+ */
+public interface DanmuService extends IService<Danmu> {
+
+    void saveDanmu(Danmu danmu);
+
+    Boolean deleteDanmu(String userId, Integer danmuId);
+
+    List<Danmu> selectListByParam(DanmuQuery danmuQuery);
+}

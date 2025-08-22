@@ -1,0 +1,41 @@
+version: '3'
+services:
+  acglive-admin:
+    container_name: acglive-admin
+    build:
+      context: ./acglive-admin
+      dockerfile: Dockerfile
+    ports:
+      - "8103:8103"
+
+  acglive-gateway:
+    container_name: acglive-gateway
+    build:
+      context: ./acglive-gateway
+      dockerfile: Dockerfile
+    ports:
+      - "8101:8101"
+
+  acglive-interact:
+    container_name: acglive-interact
+    build:
+      context: ./acglive-interact
+      dockerfile: Dockerfile
+    ports:
+      - "8105:8105"
+
+  acglive-resource:
+    container_name: acglive-resource
+    build:
+      context: ./acglive-resource
+      dockerfile: Dockerfile
+    ports:
+      - "8104:8104"
+
+  acglive-web:
+    container_name: acglive-web
+    build:
+      context: ./acglive-web
+      dockerfile: Dockerfile
+    ports:
+      - "8102:8102"

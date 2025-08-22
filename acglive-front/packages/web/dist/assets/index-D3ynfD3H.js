@@ -1,0 +1,1 @@
+import{I as t}from"./InteractService-C4SCAq0P.js";import{ae as s,R as o}from"./index-BDpvUpeh.js";class c{static async uploadImage(a,e){return await s({url:o.uploadImage,method:"POST",body:{file:a,createThumbnail:e},dataType:"form"})}}const n=async(r,a=!1)=>{let e=await c.uploadImage(r,a);if(e)return e},d=async(r,a)=>{await t.doAction(r)&&a()};export{d,n as u};

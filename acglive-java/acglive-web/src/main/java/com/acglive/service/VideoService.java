@@ -1,0 +1,27 @@
+package com.acglive.service;
+
+import com.acglive.model.entity.Video;
+import com.baomidou.mybatisplus.extension.service.IService;
+import com.acglive.model.dto.video.VideoQueryRequest;
+
+import java.util.List;
+
+/**
+ * @author fangyuan
+ * @description 针对表【video(视频信息表)】的数据库操作Service
+ * @createDate 2024-11-28 20:36:09
+ */
+public interface VideoService extends IService<Video> {
+
+    void deleteVideo(String videoId, String userId);
+
+    void changeInteraction(String videoId, String userId, String interaction);
+
+    List<Video> selectList(VideoQueryRequest videoQueryRequest);
+
+    void addPlayCount(String videoId);
+
+    Boolean recommendVideo(String videoId);
+
+    void updateCountInfo(String videoId, String field, Integer changeCount);
+}

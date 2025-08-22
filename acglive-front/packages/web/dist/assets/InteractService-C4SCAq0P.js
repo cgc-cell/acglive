@@ -1,0 +1,1 @@
+import{ae as a,ai as e}from"./index-BDpvUpeh.js";class i{static async doAction(t){return await a({url:e.doAction,method:"POST",body:t,dataType:"json"})}static async loadUserCollection(t,o,r=20){return await a({url:e.loadUserCollection,method:"GET",body:{userId:t,pageNo:o,pageSize:r},dataType:"url"})}}export{i as I};

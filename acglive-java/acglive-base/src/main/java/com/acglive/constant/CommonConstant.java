@@ -1,0 +1,26 @@
+package com.acglive.constant;
+
+/**
+ * @author cgc
+ * @date 2024/11/24
+ * @description: 通用常量
+ */
+public interface CommonConstant {
+    /**
+     * 升序
+     */
+    String SORT_ORDER_ASC = "asc";
+
+    /**
+     * 降序
+     */
+    String SORT_ORDER_DESC = "desc";
+
+    Integer LENGTH_15 = 15;
+
+    Integer LENGTH_20 = 20;
+
+    Integer LENGTH_30 = 30;
+
+    Integer HOUR_24 = 24;
+}

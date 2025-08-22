@@ -1,0 +1,41 @@
+/acglive-front/node_modules/
+/acglive-front/.idea/
+/acglive-front/.vscode/
+/acglive-front/packages/admin/node_modules/
+/acglive-front/packages/web/node_modules/
+/.idea/
+### Java template
+# Compiled class file
+*.class
+./data/
+./file/
+# Log file
+*.log
+
+# BlueJ files
+*.ctxt
+
+# Mobile Tools for Java (J2ME)
+.mtj.tmp/
+
+# Package Files #
+*.jar
+*.war
+*.nar
+*.ear
+*.zip
+*.tar.gz
+*.rar
+
+# virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
+hs_err_pid*
+replay_pid*
+
+/acglive-java/.idea/
+/acglive-java/acglive-admin/target/
+/acglive-java/acglive-base/target/
+/acglive-java/acglive-common/target/
+/acglive-java/acglive-gateway/target/
+/acglive-java/acglive-interact/target/
+/acglive-java/acglive-resource/target/
+/acglive-java/acglive-web/target/
